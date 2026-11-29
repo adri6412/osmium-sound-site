@@ -829,6 +829,15 @@
     }
     .alt-contact a { color: var(--accent); text-decoration: underline; font-weight: 700; }
     .alt-contact a:hover { text-decoration: underline; }
+    .support-maintenance {
+      text-align: center; margin: 0.5rem auto 0; padding: 1.4rem 1.2rem;
+      background: rgba(245,184,32,0.1); border: 1px solid rgba(245,184,32,0.4);
+      border-radius: var(--radius); line-height: 1.55;
+    }
+    .support-maintenance .manual-icon { margin: 0 auto 0.6rem; }
+    .support-maintenance .sm-title { font-weight: 700; font-size: 1.05rem; color: var(--text); margin: 0 0 0.4rem; }
+    .support-maintenance p { color: var(--text); font-weight: 500; margin: 0; }
+    .support-maintenance a { color: var(--accent); text-decoration: underline; font-weight: 700; }
     .support-form { text-align: left; display: flex; flex-direction: column; gap: 0.9rem; margin: 0.25rem 0 0; max-width: none; }
     .support-form .field { display: flex; flex-direction: column; gap: 0.35rem; }
     .support-form label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
@@ -1781,7 +1790,13 @@
     <div class="manual-card">
       <div class="manual-icon">✉️</div>
       <h2 data-en="Need help? Send a report" data-it="Serve aiuto? Invia una segnalazione">Need help? Send a report</h2>
-      <p data-en="Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix." data-it="Raccontaci cosa succede e su quale macchina. Più sono precisi il modello e la descrizione, meno giri di domande servono prima di risolvere.">Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix.</p>
+      <p id="sfIntro" data-en="Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix." data-it="Raccontaci cosa succede e su quale macchina. Più sono precisi il modello e la descrizione, meno giri di domande servono prima di risolvere.">Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix.</p>
+      <!-- Shown instead of the form when SUPPORT_MAINTENANCE = 1 (see the support script below). -->
+      <div id="supportMaintenance" class="support-maintenance" role="status" hidden>
+        <div class="manual-icon">🛠️</div>
+        <p class="sm-title" data-en="The report form is temporarily unavailable" data-it="Il modulo di segnalazione è temporaneamente non disponibile">The report form is temporarily unavailable</p>
+        <p data-en="We're doing some maintenance on support. In the meantime, open an issue on GitHub or write to &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; and we'll get back to you." data-it="Stiamo facendo manutenzione sul supporto. Nel frattempo apri una issue su GitHub oppure scrivi a &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; e ti rispondiamo.">We're doing some maintenance on support. In the meantime, open an issue on GitHub or write to <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a> and we'll get back to you.</p>
+      </div>
       <form id="supportForm" class="support-form" novalidate>
         <div class="field">
           <label for="sfModel"><span data-en="PC model" data-it="Modello del PC">PC model</span> <em class="req" title="required">*</em></label>
@@ -1811,7 +1826,7 @@
         </button>
         <p class="sf-msg" id="sfMsg" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="alt-contact" data-en="Not a bug or a request to track? For general enquiries write to &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; instead." data-it="Non &egrave; un problema da segnalare? Per comunicazioni generiche scrivi invece a &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt;.">Not a bug or a request to track? For general enquiries write to <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a> instead.</p>
+      <p id="sfAlt" class="alt-contact" data-en="Not a bug or a request to track? For general enquiries write to &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; instead." data-it="Non &egrave; un problema da segnalare? Per comunicazioni generiche scrivi invece a &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt;.">Not a bug or a request to track? For general enquiries write to <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a> instead.</p>
     </div>
     <div class="manual-card">
       <div class="manual-icon">🐙</div>
@@ -2292,6 +2307,18 @@
   (function () {
     const form = document.getElementById('supportForm');
     if (!form) return;
+    // Maintenance switch: 1 = hide the form and show the banner, 0 = normal form.
+    const SUPPORT_MAINTENANCE = 1;
+    if (SUPPORT_MAINTENANCE) {
+      form.hidden = true;
+      const intro = document.getElementById('sfIntro');
+      const alt = document.getElementById('sfAlt');
+      const banner = document.getElementById('supportMaintenance');
+      if (intro) intro.hidden = true;
+      if (alt) alt.hidden = true;
+      if (banner) banner.hidden = false;
+      return;
+    }
     const btn = document.getElementById('sfSubmit');
     const msg = document.getElementById('sfMsg');
     const fileInput = document.getElementById('sfFile');
