@@ -205,7 +205,7 @@
       <div id="header">
         <div class="logo">OSMIUM <span class="accent">SOUND</span></div>
         <div id="progress-wrap"><div id="progress-fill"></div></div>
-        <div id="step-count">1/10</div>
+        <div id="step-count">1/9</div>
         <div id="lang-switch"><button data-lang="it" class="active">IT</button><button data-lang="en">EN</button></div>
       </div>
 
@@ -356,44 +356,6 @@
 
       <div class="view" data-view="4">
         <div class="step-eyebrow">Passo 4</div>
-        <div class="plat-block show" data-plat="x86">
-          <h2 class="step-title" data-modetitle>Installazione guidata</h2>
-
-          <div class="mode-block show" data-modeblock="disk">
-            <ol class="steps-list">
-              <li>Nella schermata di benvenuto tocca <b>«Choose disk»</b> e scegli il disco su cui installare.</li>
-              <li>Conferma l'avviso: <b>tutti i dati su quel disco verranno cancellati.</b></li>
-              <li>Tocca <b>«Erase and install»</b> e attendi: non serve una connessione a internet.</li>
-              <li>Il dispositivo si riavvia da solo a fine installazione. <b>Rimuovi la chiavetta</b> dopo il riavvio.</li>
-            </ol>
-            <div class="info-box">📱 <b>Installare da telefono:</b> in alto a destra compare un QR code. Se non hai un cavo di rete collegato, il mini PC crea una rete Wi-Fi chiamata <span class="mono">Osmium-Setup-XXXX</span> (senza password): connettiti e si aprirà la pagina di installazione. Se non si apre da sola, vai su <span class="mono">http://10.42.0.1</span>.</div>
-          </div>
-
-          <div class="mode-block" data-modeblock="usb">
-            <p class="lead">Con l'avvio diretto da chiavetta non c'è nulla da installare: il disco interno del mini PC non viene toccato.</p>
-            <ul class="steps-list">
-              <li>Il sistema parte già pronto direttamente dalla chiavetta.</li>
-              <li><b>Lascia la chiavetta sempre inserita:</b> è lì che vive il sistema, non nel disco interno.</li>
-              <li>Procedi pure al passo successivo per il primo avvio e la configurazione di rete.</li>
-            </ul>
-            <div class="info-box">💡 Comodo per provare Osmium Sound senza modificare il mini PC, o per portarlo con te da una macchina all'altra.</div>
-          </div>
-        </div>
-
-        <div class="plat-block" data-plat="rpi">
-          <h2 class="step-title">Niente da installare</h2>
-          <p class="lead">Su Raspberry Pi non c'è un installer: il sistema parte già pronto direttamente dalla scheda.</p>
-          <ul class="steps-list">
-            <li>Al primo avvio il Raspberry prepara il sistema e si riavvia una volta: è normale.</li>
-            <li><b>Lascia la scheda sempre inserita:</b> è lì che vive il sistema.</li>
-            <li>Procedi pure al passo successivo per il primo avvio e la configurazione di rete.</li>
-          </ul>
-          <div class="info-box">💡 Se hai collegato lo schermo alla seconda porta HDMI, al primo avvio vedrai comparire il player; altrimenti prosegui comunque dal browser.</div>
-        </div>
-      </div>
-
-      <div class="view" data-view="5">
-        <div class="step-eyebrow">Passo 5</div>
         <h2 class="step-title">Primo avvio e indirizzo di rete</h2>
         <p class="lead">Al primo avvio dopo l'installazione, lo schermo ti chiede come collegarti alla rete:</p>
         <ul class="steps-list">
@@ -405,8 +367,8 @@
         <p class="lead muted">È l'indirizzo che userai al passo successivo per completare la configurazione dal browser. In alternativa puoi provare <span class="mono">http://hifiplayer.local</span>, ma l'indirizzo IP mostrato a schermo è più affidabile.</p>
       </div>
 
-      <div class="view" data-view="6">
-        <div class="step-eyebrow">Passo 6</div>
+      <div class="view" data-view="5">
+        <div class="step-eyebrow">Passo 5</div>
         <h2 class="step-title">Configurazione guidata dal browser</h2>
         <p class="lead">Apri l'indirizzo mostrato a schermo (con <span class="mono">http://</span>) da un browser — va bene tablet, telefono o computer, ma un computer è più comodo. La procedura chiede, in ordine:</p>
         <ol class="steps-list">
@@ -435,8 +397,8 @@
         <div class="chip-tip" id="mode-tip"></div>
       </div>
 
-      <div class="view" data-view="7">
-        <div class="step-eyebrow">Passo 7</div>
+      <div class="view" data-view="6">
+        <div class="step-eyebrow">Passo 6</div>
         <h2 class="step-title">Usare l'interfaccia e il telecomando</h2>
         <ul class="steps-list">
           <li>In modalità <b>con schermo</b>, l'interfaccia è il player a schermo intero (modalità kiosk) sul monitor touchscreen o sulla TV collegata.</li>
@@ -446,8 +408,8 @@
         </ul>
       </div>
 
-      <div class="view" data-view="8">
-        <div class="step-eyebrow">Passo 8</div>
+      <div class="view" data-view="7">
+        <div class="step-eyebrow">Passo 7</div>
         <h2 class="step-title">Cosa configurare in seguito</h2>
         <p class="lead">Dopo il primo avvio, tutto questo resta modificabile in qualsiasi momento dalla web admin:</p>
         <ul class="steps-list">
@@ -456,10 +418,9 @@
           <li><b>Libreria musicale</b> — sorgenti in Impostazioni → Sorgenti musicali, aggiornamento in Impostazioni → Lyrion Music Server</li>
           <li><b>Altro</b> — uscita audio, modalità del dispositivo, fuso orario, aggiornamenti e backup</li>
         </ul>
-        <div class="info-box">💡 <b>Copiare musica sul dispositivo:</b> i file copiati in una cartella condivisa compaiono da soli in libreria, ma il dispositivo deve restare acceso.</div>
       </div>
 
-      <div class="view" data-view="9">
+      <div class="view" data-view="8">
         <div class="step-eyebrow">Fatto</div>
         <div class="done-badge">🎧</div>
         <h2 class="step-title" style="text-align:center;">Osmium Sound è pronto</h2>
@@ -482,7 +443,7 @@
       <div id="header">
         <div class="logo">OSMIUM <span class="accent">SOUND</span></div>
         <div id="progress-wrap"><div id="progress-fill"></div></div>
-        <div id="step-count">1/10</div>
+        <div id="step-count">1/9</div>
         <div id="lang-switch"><button data-lang="it">IT</button><button data-lang="en" class="active">EN</button></div>
       </div>
 
@@ -633,44 +594,6 @@
 
       <div class="view" data-view="4">
         <div class="step-eyebrow">Step 4</div>
-        <div class="plat-block show" data-plat="x86">
-          <h2 class="step-title" data-modetitle>Guided installer</h2>
-
-          <div class="mode-block show" data-modeblock="disk">
-            <ol class="steps-list">
-              <li>On the welcome screen, tap <b>«Choose disk»</b> and pick the disk to install on.</li>
-              <li>Confirm the warning: <b>all data on that disk will be erased.</b></li>
-              <li>Tap <b>«Erase and install»</b> and wait: no internet connection is needed.</li>
-              <li>The device reboots on its own once installation is done. <b>Remove the USB drive</b> after the restart.</li>
-            </ol>
-            <div class="info-box">📱 <b>Installing from a phone:</b> a QR code appears in the top-right corner. Without a network cable plugged in, the mini PC creates a Wi-Fi network called <span class="mono">Osmium-Setup-XXXX</span> (no password): connect to it and the install page should open. If it doesn't open on its own, go to <span class="mono">http://10.42.0.1</span>.</div>
-          </div>
-
-          <div class="mode-block" data-modeblock="usb">
-            <p class="lead">With a direct USB boot there's nothing to install: the mini PC's internal disk is never touched.</p>
-            <ul class="steps-list">
-              <li>The system starts up already ready to go, directly from the drive.</li>
-              <li><b>Leave the drive plugged in at all times:</b> that's where the system lives, not on the internal disk.</li>
-              <li>Go ahead to the next step for the first boot and network setup.</li>
-            </ul>
-            <div class="info-box">💡 Handy for trying Osmium Sound without touching the mini PC, or for taking it with you from one machine to another.</div>
-          </div>
-        </div>
-
-        <div class="plat-block" data-plat="rpi">
-          <h2 class="step-title">Nothing to install</h2>
-          <p class="lead">On Raspberry Pi there's no installer: the system boots up ready to go, straight from the card.</p>
-          <ul class="steps-list">
-            <li>On the first boot the Pi prepares the system and restarts once: that's normal.</li>
-            <li><b>Leave the card inserted at all times:</b> that's where the system lives.</li>
-            <li>Go ahead to the next step for the first boot and network setup.</li>
-          </ul>
-          <div class="info-box">💡 If you plugged the screen into the second HDMI port, the player appears on the first boot; otherwise just carry on from the browser.</div>
-        </div>
-      </div>
-
-      <div class="view" data-view="5">
-        <div class="step-eyebrow">Step 5</div>
         <h2 class="step-title">First boot and network address</h2>
         <p class="lead">On the first boot after installing, the screen asks how you want to connect to the network:</p>
         <ul class="steps-list">
@@ -682,8 +605,8 @@
         <p class="lead muted">That's the address you'll use in the next step to finish the setup from a browser. You can also try <span class="mono">http://hifiplayer.local</span>, but the IP address shown on screen is more reliable.</p>
       </div>
 
-      <div class="view" data-view="6">
-        <div class="step-eyebrow">Step 6</div>
+      <div class="view" data-view="5">
+        <div class="step-eyebrow">Step 5</div>
         <h2 class="step-title">Guided setup from the browser</h2>
         <p class="lead">Open the address shown on screen (including <span class="mono">http://</span>) in a browser — a tablet, phone or computer all work, though a computer is easier. The wizard asks, in order:</p>
         <ol class="steps-list">
@@ -712,8 +635,8 @@
         <div class="chip-tip" id="mode-tip"></div>
       </div>
 
-      <div class="view" data-view="7">
-        <div class="step-eyebrow">Step 7</div>
+      <div class="view" data-view="6">
+        <div class="step-eyebrow">Step 6</div>
         <h2 class="step-title">Using the interface and remote control</h2>
         <ul class="steps-list">
           <li>In <b>with-screen</b> mode, the interface is the full-screen player (kiosk mode) on the touchscreen monitor or the connected TV.</li>
@@ -723,8 +646,8 @@
         </ul>
       </div>
 
-      <div class="view" data-view="8">
-        <div class="step-eyebrow">Step 8</div>
+      <div class="view" data-view="7">
+        <div class="step-eyebrow">Step 7</div>
         <h2 class="step-title">What to configure later</h2>
         <p class="lead">After the first boot, all of this stays editable at any time from the web admin:</p>
         <ul class="steps-list">
@@ -733,10 +656,9 @@
           <li><b>Music library</b> — sources under Settings → Music sources, library refresh under Settings → Lyrion Music Server</li>
           <li><b>Other</b> — audio output, device mode, time zone, updates and backups</li>
         </ul>
-        <div class="info-box">💡 <b>Copying music to the device:</b> files copied into a shared folder show up in the library on their own, but the device must stay powered on.</div>
       </div>
 
-      <div class="view" data-view="9">
+      <div class="view" data-view="8">
         <div class="step-eyebrow">Done</div>
         <div class="done-badge">🎧</div>
         <h2 class="step-title" style="text-align:center;">Osmium Sound is ready</h2>
@@ -763,7 +685,6 @@
         "Prendi l'immagine dalla fonte ufficiale: così sei sempre sulla versione più aggiornata.",
         "Osmium Flasher è il più sicuro: non ti fa mai scegliere per sbaglio il disco del tuo computer.",
         "Il tasto per il menu di boot cambia da PC a PC: se uno non funziona, prova gli altri.",
-        "Da qui in poi fa quasi tutto da solo: ti serve solo confermare un paio di scelte.",
         "Segna da qualche parte l'indirizzo che compare a schermo: ti servirà tra un attimo.",
         "Sono tante domande, ma si rispondono in pochi secondi l'una. Vai con calma.",
         "Anche senza telecomando dedicato va tutto bene: puoi sempre configurarlo dopo.",
@@ -799,7 +720,6 @@
         "Grab the image from the official source: that way you're always on the latest version.",
         "Osmium Flasher is the safest option: it never lets you accidentally pick your computer's own disk.",
         "The boot-menu key differs from PC to PC: if one doesn't work, try the others.",
-        "From here it mostly runs itself: you just need to confirm a couple of choices.",
         "Jot down the address that shows up on screen somewhere: you'll need it in a moment.",
         "That's a lot of questions, but each one takes a few seconds. Take your time.",
         "Even without a dedicated remote, you're fine: you can always set it up later.",
@@ -875,7 +795,7 @@
       }
     }
 
-    var totalSteps = 10;
+    var totalSteps = 9;
     var current = 0;
 
     var views = {};
@@ -960,7 +880,6 @@
     var diskBlock = document.getElementById('mode-disk-block');
     var usbBlock = document.getElementById('mode-usb-block');
     var modeBlocksAll = document.querySelectorAll('.mode-block[data-modeblock]');
-    var step4Title = document.querySelector('[data-view="4"] [data-modetitle]');
 
     function applyInstallMode(){
       diskBlock.classList.toggle('show', installMode==='disk');
@@ -968,7 +887,6 @@
       modeBlocksAll.forEach(function(b){
         b.classList.toggle('show', b.getAttribute('data-modeblock')===installMode);
       });
-      if(step4Title){ step4Title.textContent = S.installTitles[installMode]; }
     }
     modeChipsInstall.forEach(function(c){
       c.addEventListener('click', function(){
