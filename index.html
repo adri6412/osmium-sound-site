@@ -829,15 +829,6 @@
     }
     .alt-contact a { color: var(--accent); text-decoration: underline; font-weight: 700; }
     .alt-contact a:hover { text-decoration: underline; }
-    .support-maintenance {
-      text-align: center; margin: 0.5rem auto 0; padding: 1.4rem 1.2rem;
-      background: rgba(245,184,32,0.1); border: 1px solid rgba(245,184,32,0.4);
-      border-radius: var(--radius); line-height: 1.55;
-    }
-    .support-maintenance .manual-icon { margin: 0 auto 0.6rem; }
-    .support-maintenance .sm-title { font-weight: 700; font-size: 1.05rem; color: var(--text); margin: 0 0 0.4rem; }
-    .support-maintenance p { color: var(--text); font-weight: 500; margin: 0; }
-    .support-maintenance a { color: var(--accent); text-decoration: underline; font-weight: 700; }
     .support-form { text-align: left; display: flex; flex-direction: column; gap: 0.9rem; margin: 0.25rem 0 0; max-width: none; }
     .support-form .field { display: flex; flex-direction: column; gap: 0.35rem; }
     .support-form label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
@@ -1791,41 +1782,10 @@
       <div class="manual-icon">✉️</div>
       <h2 data-en="Need help? Send a report" data-it="Serve aiuto? Invia una segnalazione">Need help? Send a report</h2>
       <p id="sfIntro" data-en="Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix." data-it="Raccontaci cosa succede e su quale macchina. Più sono precisi il modello e la descrizione, meno giri di domande servono prima di risolvere.">Tell us what happens and on which machine. The more precise the model and the description, the fewer round-trips before a fix.</p>
-      <!-- Shown instead of the form when SUPPORT_MAINTENANCE = 1 (see the support script below). -->
-      <div id="supportMaintenance" class="support-maintenance" role="status" hidden>
-        <div class="manual-icon">🛠️</div>
-        <p class="sm-title" data-en="The report form is temporarily unavailable" data-it="Il modulo di segnalazione è temporaneamente non disponibile">The report form is temporarily unavailable</p>
-        <p data-en="We're doing some maintenance on support. In the meantime, open an issue on GitHub or write to &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; and we'll get back to you." data-it="Stiamo facendo manutenzione sul supporto. Nel frattempo apri una issue su GitHub oppure scrivi a &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; e ti rispondiamo.">We're doing some maintenance on support. In the meantime, open an issue on GitHub or write to <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a> and we'll get back to you.</p>
-      </div>
-      <form id="supportForm" class="support-form" novalidate>
-        <div class="field">
-          <label for="sfModel"><span data-en="PC model" data-it="Modello del PC">PC model</span> <em class="req" title="required">*</em></label>
-          <input type="text" id="sfModel" name="model" required maxlength="120" autocomplete="off"
-                 data-ph-en="e.g. Dell OptiPlex 7050" data-ph-it="es. Dell OptiPlex 7050" placeholder="e.g. Dell OptiPlex 7050">
-        </div>
-        <div class="field">
-          <label for="sfProblem"><span data-en="What's wrong" data-it="Qual è il problema">What's wrong</span> <em class="req" title="required">*</em></label>
-          <textarea id="sfProblem" name="problem" required maxlength="4000" rows="5"
-                    data-ph-en="What happened, what you expected, the exact message, the version and update channel…" data-ph-it="Cosa è successo, cosa ti aspettavi, il messaggio esatto, la versione e il canale di aggiornamento…" placeholder="What happened, what you expected, the exact message, the version and update channel…"></textarea>
-        </div>
-        <div class="field">
-          <label for="sfEmail"><span data-en="Your email" data-it="La tua email">Your email</span> <em class="req" title="required">*</em></label>
-          <input type="email" id="sfEmail" name="email" required maxlength="200" autocomplete="email"
-                 data-ph-en="you@example.com — this is where we reply" data-ph-it="tu@esempio.it — qui ti rispondiamo" placeholder="you@example.com — this is where we reply">
-        </div>
-        <div class="field">
-          <label for="sfFile"><span data-en="Screenshots or files" data-it="Screenshot o file">Screenshots or files</span> <span class="opt" data-en="(optional)" data-it="(facoltativo)">(optional)</span></label>
-          <input type="file" id="sfFile" name="files" multiple accept=".zip,.png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.json,.csv,image/*,application/zip,application/pdf">
-          <small class="hint" data-en="Screenshots, a diagnostics .zip, logs… up to 5 MB in total." data-it="Screenshot, uno .zip di diagnostica, log… fino a 5 MB in tutto.">Screenshots, a diagnostics .zip, logs… up to 5 MB in total.</small>
-        </div>
-        <!-- honeypot: off-screen, real people leave it empty -->
-        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button type="submit" class="btn-primary" id="sfSubmit">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
-          <span data-en="Send the report" data-it="Invia la segnalazione">Send the report</span>
-        </button>
-        <p class="sf-msg" id="sfMsg" role="status" aria-live="polite" hidden></p>
-      </form>
+      <a class="btn-primary" href="https://support.osmiumsound.it" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        <span data-en="Open a support request" data-it="Apri una segnalazione">Open a support request</span>
+      </a>
       <p id="sfAlt" class="alt-contact" data-en="Not a bug or a request to track? For general enquiries write to &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt; instead." data-it="Non &egrave; un problema da segnalare? Per comunicazioni generiche scrivi invece a &lt;a href=&quot;mailto:info@osmiumsound.it&quot;&gt;info@osmiumsound.it&lt;/a&gt;.">Not a bug or a request to track? For general enquiries write to <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a> instead.</p>
     </div>
     <div class="manual-card">
@@ -2371,103 +2331,6 @@
   const wrap = document.querySelector('.carousel-wrap');
   wrap.addEventListener('mouseenter', stopAuto);
   wrap.addEventListener('mouseleave', startAuto);
-
-  // Support form: POST the report to /api/support (functions/api/support.js).
-  // The PC model and the description are required; the .zip is optional and
-  // capped at 10 MB client-side so an oversized file is caught before upload.
-  (function () {
-    const form = document.getElementById('supportForm');
-    if (!form) return;
-    // Maintenance switch: 1 = hide the form and show the banner, 0 = normal form.
-    const SUPPORT_MAINTENANCE = 1;
-    if (SUPPORT_MAINTENANCE) {
-      form.hidden = true;
-      const intro = document.getElementById('sfIntro');
-      const alt = document.getElementById('sfAlt');
-      const banner = document.getElementById('supportMaintenance');
-      if (intro) intro.hidden = true;
-      if (alt) alt.hidden = true;
-      if (banner) banner.hidden = false;
-      return;
-    }
-    const btn = document.getElementById('sfSubmit');
-    const msg = document.getElementById('sfMsg');
-    const fileInput = document.getElementById('sfFile');
-    const MAX_TOTAL = 5 * 1024 * 1024;
-    const MAX_FILES = 8;
-    const ALLOWED_EXT = ['zip','png','jpg','jpeg','gif','webp','pdf','txt','log','json','csv'];
-
-    function say(kind, en, it) {
-      msg.className = 'sf-msg ' + kind;
-      msg.dataset.en = en;
-      msg.dataset.it = it;
-      msg.innerHTML = (lang === 'it') ? it : en;
-      msg.hidden = false;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const model = form.model.value.trim();
-      const problem = form.problem.value.trim();
-      const email = form.email.value.trim();
-      if (!model || !problem || !email) {
-        say('err', 'Please fill in the PC model, the description and your email.',
-                   'Compila il modello del PC, la descrizione e la tua email.');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        say('err', 'That email address doesn’t look right.',
-                   'L’indirizzo email non sembra valido.');
-        return;
-      }
-      const files = Array.from(fileInput.files);
-      if (files.length > MAX_FILES) {
-        say('err', 'Please attach at most ' + MAX_FILES + ' files.',
-                   'Allega al massimo ' + MAX_FILES + ' file.');
-        return;
-      }
-      let totalSize = 0;
-      for (const f of files) {
-        const ext = (f.name.split('.').pop() || '').toLowerCase();
-        if (!ALLOWED_EXT.includes(ext)) {
-          say('err', 'This file type is not allowed: ' + f.name + '.',
-                     'Questo tipo di file non è ammesso: ' + f.name + '.');
-          return;
-        }
-        totalSize += f.size;
-      }
-      if (totalSize > MAX_TOTAL) {
-        say('err', 'The attachments are too large (max 5 MB in total).',
-                   'Gli allegati sono troppo grandi (max 5 MB in tutto).');
-        return;
-      }
-
-      btn.disabled = true;
-      say('', 'Sending…', 'Invio in corso…');
-      try {
-        const res = await fetch('/api/support', { method: 'POST', body: new FormData(form) });
-        let data = {};
-        try { data = await res.json(); } catch (_) {}
-        if (res.ok && data.ok) {
-          form.reset();
-          const ref = data.id ? ' (' + data.id + ')' : '';
-          say('ok', 'Thanks — your report has reached us' + ref + '. We’ll be in touch if you left an email.',
-                    'Grazie — la tua segnalazione ci è arrivata' + ref + '. Ti scriveremo se hai lasciato un’email.');
-        } else if (res.status === 413) {
-          say('err', 'The attachments are too large (max 5 MB in total).',
-                     'Gli allegati sono troppo grandi (max 5 MB in tutto).');
-        } else {
-          say('err', 'Something went wrong. Please try again, or email support@osmiumsound.it.',
-                     'Qualcosa è andato storto. Riprova, oppure scrivi a support@osmiumsound.it.');
-        }
-      } catch (_) {
-        say('err', 'Could not send. Check your connection and try again.',
-                   'Invio non riuscito. Controlla la connessione e riprova.');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  })();
 </script>
 </body>
 </html>
