@@ -236,8 +236,8 @@
         <div class="plat-block" data-plat="rpi">
           <div class="req-grid">
             <div class="req-card"><div class="ico">🍓</div><div><b>Raspberry Pi 4 / 5 (o CM5)</b><span>Scheda a 64 bit, con bootloader aggiornato all'ultima versione</span></div></div>
-            <div class="req-card"><div class="ico">💾</div><div><b>microSD o SSD USB · min. 16 GB</b><span>Verrà cancellata durante la scrittura dell'immagine</span></div></div>
-            <div class="req-card"><div class="ico">🖐️</div><div><b>Uno schermo (facoltativo)</b><span>Collegato alla <b>seconda</b> porta HDMI per avere l'audio</span></div></div>
+            <div class="req-card"><div class="ico">💾</div><div><b>microSD · min. 16 GB</b><span>Per ora l'avvio è supportato solo da microSD; verrà cancellata durante la scrittura</span></div></div>
+            <div class="req-card"><div class="ico">🖐️</div><div><b>Uno schermo (consigliato)</b><span>Consigliato almeno per la prima installazione; collegato alla <b>seconda</b> porta HDMI per avere l'audio</span></div></div>
             <div class="req-card"><div class="ico">📱</div><div><b>Un browser</b><span>Tablet, telefono o computer per la configurazione iniziale</span></div></div>
           </div>
         </div>
@@ -275,7 +275,7 @@
         </div>
 
         <div class="plat-block" data-plat="rpi">
-          <p class="lead">Per Raspberry Pi c'è un'unica immagine <b>già pronta all'uso (<span class="mono">.img.xz</span>)</b> da scrivere sulla microSD (o su un SSD USB): niente installer, il sistema parte direttamente dalla scheda.</p>
+          <p class="lead">Per Raspberry Pi c'è un'unica immagine <b>già pronta all'uso (<span class="mono">.img.xz</span>)</b> da scrivere sulla microSD: niente installer, il sistema parte direttamente dalla scheda. <b>Per ora è supportato solo l'avvio da microSD.</b></p>
           <a class="dl-btn" href="https://github.com/adri6412/osmium-sound-raspberry/releases/download/2.5.27/osmium-rpi-2.5.27.img.xz" target="_blank" rel="noopener">
             <span class="ico">⬇️</span><span>osmium-rpi-2.5.27.img.xz<small>Immagine Raspberry Pi pronta all'uso</small></span>
           </a>
@@ -311,7 +311,7 @@
             <li>In <b>Raspberry Pi Imager</b>: scegli il tuo modello, poi «Sistema operativo» → <b>«Misc utility images» → «Bootloader»</b> (avvio da <b>SD/USB</b>); scrivilo su una scheda, inseriscila nel Raspberry e accendilo una volta: aggiorna la EEPROM da solo e si spegne.</li>
             <li>In alternativa, da un Raspberry già con Pi OS: <span class="mono">sudo rpi-eeprom-update -a</span> e riavvia.</li>
           </ul>
-          <p class="lead"><b>2. Scrivi l'immagine di Osmium Sound</b> sulla microSD (o sull'SSD USB):</p>
+          <p class="lead"><b>2. Scrivi l'immagine di Osmium Sound</b> sulla microSD:</p>
           <ul class="steps-list">
             <li>In <b>Raspberry Pi Imager</b>: «Sistema operativo» → <b>«Usa immagine personalizzata»</b>, seleziona il file <span class="mono">osmium-rpi-2.5.27.img.xz</span> scaricato e scrivi.</li>
             <li>In alternativa vanno bene anche <b>balenaEtcher</b> o il comando <span class="mono">dd</span>.</li>
@@ -345,10 +345,11 @@
         <div class="plat-block" data-plat="rpi">
           <h2 class="step-title">Collega lo schermo e accendi</h2>
           <ol class="steps-list">
-            <li>Inserisci la microSD (o collega l'SSD USB) nel Raspberry Pi.</li>
+            <li>Inserisci la microSD nel Raspberry Pi.</li>
             <li><b>Collega lo schermo (o la TV) alla seconda porta HDMI</b> — quella più lontana dal connettore di alimentazione USB-C. Su Osmium l'audio HDMI esce da <b>quella</b> porta: usando la prima avresti video ma niente audio.</li>
             <li>Accendi il Raspberry: parte da solo dalla scheda, senza menu di avvio né installer.</li>
           </ol>
+          <div class="info-box">🖥️ <b>Schermo consigliato:</b> almeno per la prima installazione conviene collegare il Raspberry a un monitor, così segui l'avvio e la configurazione iniziale direttamente a schermo.</div>
           <div class="info-box">🔊 <b>Audio HDMI:</b> su Raspberry Pi l'uscita audio via HDMI è disponibile solo sulla <b>seconda</b> porta (la più lontana dall'alimentazione). Se invece usi un DAC USB o un HAT I2S puoi collegare lo schermo dove preferisci.</div>
         </div>
       </div>
@@ -512,8 +513,8 @@
         <div class="plat-block" data-plat="rpi">
           <div class="req-grid">
             <div class="req-card"><div class="ico">🍓</div><div><b>Raspberry Pi 4 / 5 (or CM5)</b><span>64-bit board, with the bootloader updated to the latest version</span></div></div>
-            <div class="req-card"><div class="ico">💾</div><div><b>microSD or USB SSD · min. 16 GB</b><span>Will be erased while writing the image</span></div></div>
-            <div class="req-card"><div class="ico">🖐️</div><div><b>A screen (optional)</b><span>Plugged into the <b>second</b> HDMI port to get audio</span></div></div>
+            <div class="req-card"><div class="ico">💾</div><div><b>microSD · min. 16 GB</b><span>For now booting is supported from microSD only; it will be erased while writing</span></div></div>
+            <div class="req-card"><div class="ico">🖐️</div><div><b>A screen (recommended)</b><span>Recommended at least for the first install; plugged into the <b>second</b> HDMI port to get audio</span></div></div>
             <div class="req-card"><div class="ico">📱</div><div><b>A browser</b><span>Tablet, phone or computer for the first-time setup</span></div></div>
           </div>
         </div>
@@ -551,7 +552,7 @@
         </div>
 
         <div class="plat-block" data-plat="rpi">
-          <p class="lead">For Raspberry Pi there's a single <b>ready-to-run image (<span class="mono">.img.xz</span>)</b> to write to the microSD card (or a USB SSD): no installer, the system boots straight from the card.</p>
+          <p class="lead">For Raspberry Pi there's a single <b>ready-to-run image (<span class="mono">.img.xz</span>)</b> to write to the microSD card: no installer, the system boots straight from the card. <b>For now booting is supported from microSD only.</b></p>
           <a class="dl-btn" href="https://github.com/adri6412/osmium-sound-raspberry/releases/download/2.5.27/osmium-rpi-2.5.27.img.xz" target="_blank" rel="noopener">
             <span class="ico">⬇️</span><span>osmium-rpi-2.5.27.img.xz<small>Ready-to-run Raspberry Pi image</small></span>
           </a>
@@ -587,7 +588,7 @@
             <li>In <b>Raspberry Pi Imager</b>: pick your model, then «Operating System» → <b>«Misc utility images» → «Bootloader»</b> (boot from <b>SD/USB</b>); write it to a card, put it in the Pi and power it on once: it updates the EEPROM on its own and powers off.</li>
             <li>Alternatively, from a Pi already running Pi OS: <span class="mono">sudo rpi-eeprom-update -a</span> and reboot.</li>
           </ul>
-          <p class="lead"><b>2. Write the Osmium Sound image</b> to the microSD card (or USB SSD):</p>
+          <p class="lead"><b>2. Write the Osmium Sound image</b> to the microSD card:</p>
           <ul class="steps-list">
             <li>In <b>Raspberry Pi Imager</b>: «Operating System» → <b>«Use custom»</b>, pick the <span class="mono">osmium-rpi-2.5.27.img.xz</span> file you downloaded, and write.</li>
             <li><b>balenaEtcher</b> or the <span class="mono">dd</span> command also work.</li>
@@ -621,10 +622,11 @@
         <div class="plat-block" data-plat="rpi">
           <h2 class="step-title">Plug in the screen and power on</h2>
           <ol class="steps-list">
-            <li>Insert the microSD card (or plug in the USB SSD) into the Raspberry Pi.</li>
+            <li>Insert the microSD card into the Raspberry Pi.</li>
             <li><b>Connect the screen (or TV) to the second HDMI port</b> — the one farther from the USB-C power connector. On Osmium, HDMI audio comes out of <b>that</b> port: using the first one gives you video but no sound.</li>
             <li>Power the Pi on: it boots on its own from the card, with no boot menu and no installer.</li>
           </ol>
+          <div class="info-box">🖥️ <b>Screen recommended:</b> at least for the first install it's best to connect the Raspberry Pi to a monitor, so you can follow the boot and the initial setup right on screen.</div>
           <div class="info-box">🔊 <b>HDMI audio:</b> on Raspberry Pi, HDMI audio output is only available on the <b>second</b> port (the one farther from power). If you use a USB DAC or an I2S HAT instead, you can plug the screen in wherever you like.</div>
         </div>
       </div>
