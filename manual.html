@@ -95,6 +95,15 @@
   .hero p{color:var(--silver); margin:0; max-width:640px}
   .hero .badges{margin-top:18px; display:flex; gap:8px; flex-wrap:wrap}
   .badge{font-size:12px; padding:5px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold); border:1px solid rgba(212,175,55,.3)}
+  .hero .dl{margin-top:20px}
+  .hero .dl a{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    background:var(--gold); color:#111; font-weight:700; font-size:14px;
+    padding:11px 18px; border-radius:10px; border:1px solid var(--gold);
+    box-shadow:0 2px 14px rgba(212,175,55,.25); transition:transform .12s ease, box-shadow .12s ease}
+  .hero .dl a:hover{transform:translateY(-1px); box-shadow:0 4px 20px rgba(212,175,55,.4)}
+  .hero .dl a svg{width:17px; height:17px; flex:0 0 auto}
+  .hero .dl .note{display:block; margin-top:8px; font-size:12px; color:var(--muted)}
 
   /* ── typography ──────────────────────────────────────── */
   h2{
@@ -311,6 +320,13 @@
           <span class="badge">No mouse/keyboard required</span>
           <span class="badge">Signed OTA updates</span>
           <span class="badge">With screen · Headless · Server-only</span>
+        </div>
+        <div class="dl">
+          <a href="downloads/osmium-sound-manual.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download the manual (PDF)
+          </a>
+          <span class="note">Printable A5 booklet · English &amp; Italiano</span>
         </div>
       </div>
 
@@ -1075,6 +1091,13 @@
           <span class="badge">Nessun mouse/tastiera richiesto</span>
           <span class="badge">Aggiornamenti OTA firmati</span>
           <span class="badge">Con schermo · Headless · Solo server</span>
+        </div>
+        <div class="dl">
+          <a href="downloads/osmium-sound-manual.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Scarica il manuale (PDF)
+          </a>
+          <span class="note">Libretto A5 stampabile · Inglese e Italiano</span>
         </div>
       </div>
 
