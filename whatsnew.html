@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osmium Sound — What's new</title>
+  <meta name="description" content="The latest Osmium Sound releases explained in plain language: the current stable version and the preview (dev) version, and what each one brings.">
+  <link rel="canonical" href="https://osmiumsound.it/whatsnew">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Osmium Sound">
+  <meta property="og:url" content="https://osmiumsound.it/whatsnew">
+  <meta property="og:title" content="Osmium Sound — What's new">
+  <meta property="og:description" content="The latest Osmium Sound releases explained in plain language: the current stable version and the preview (dev) version, and what each one brings.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a; --bg-card: #141414; --bg-card2: #1c1c1c;
+      --border: #2a2a2a; --accent: #f5b820; --accent-dim: rgba(245,184,32,0.12);
+      --green: #4ec77e; --green-dim: rgba(78,199,126,0.12);
+      --text: #e8e8e8; --muted: #999; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+      padding: 0 clamp(1.25rem, 5vw, 4rem); height: 58px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(10px);
+    }
+    nav a.back { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+    nav a.back:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 6px;
+      overflow: hidden; background: var(--bg-card);
+    }
+    .lang-switch button {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 5px 9px;
+    }
+    .lang-switch button + button { border-left: 1px solid var(--border); }
+    .lang-switch button.active { color: #000; background: var(--accent); }
+    main { max-width: 820px; margin: 0 auto; padding: 3rem clamp(1.25rem, 5vw, 2rem) 4rem; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; margin-bottom: 0.4rem; }
+    .updated { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+    p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+    strong { color: #fff; }
+    a { color: var(--accent); }
+    .summary {
+      background: var(--accent-dim); border: 1px solid rgba(245,184,32,0.35);
+      border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 2.25rem;
+      font-size: 0.95rem;
+    }
+    .summary p:last-child { margin-bottom: 0; }
+
+    /* ── Version cards ───────────────────────────────── */
+    .vcard {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem 1.5rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .vcard.preview { border-color: rgba(245,184,32,0.3); }
+    .vcard-head {
+      display: flex; align-items: baseline; flex-wrap: wrap;
+      gap: 0.5rem 0.9rem; margin-bottom: 0.3rem;
+    }
+    .vcard-head .ver {
+      font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+      align-self: center;
+    }
+    .badge.stable { color: var(--green); background: var(--green-dim); border: 1px solid rgba(78,199,126,0.4); }
+    .badge.preview { color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(245,184,32,0.45); }
+    .when { color: var(--muted); font-size: 0.85rem; margin-left: auto; align-self: center; }
+    .lead { font-size: 0.92rem; color: var(--muted); margin: 0.2rem 0 1.1rem; }
+    .lead strong { color: var(--text); }
+    .feat { list-style: none; margin: 0; padding: 0; }
+    .feat li {
+      position: relative; padding: 0.55rem 0 0.55rem 1.5rem;
+      font-size: 0.93rem; border-top: 1px solid var(--border);
+    }
+    .feat li:first-child { border-top: none; }
+    .feat li::before {
+      content: ""; position: absolute; left: 2px; top: 1.08rem;
+      width: 7px; height: 7px; border-radius: 2px; background: var(--accent);
+    }
+    .vcard.stable .feat li::before { background: var(--green); }
+    .feat b { color: #fff; font-weight: 700; }
+    .note {
+      background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.85rem 1.05rem; margin-top: 1.2rem;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    .note p { margin: 0; font-size: 0.88rem; }
+    .note p + p { margin-top: 0.5rem; }
+    .note a { color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--border); color: var(--muted);
+      font-size: 0.82rem; text-align: center;
+      padding: 1.75rem clamp(1.25rem, 5vw, 2rem) 2.5rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    #lang-it { display: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="back" href="index.html" id="backLink">&larr; Osmium Sound</a>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="it">IT</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ====================== ENGLISH ====================== -->
+<div id="lang-en">
+  <h1>What's new</h1>
+  <p class="updated">Last updated: 28 December 2026</p>
+
+  <div class="summary">
+    <p><strong>Two versions, your choice.</strong> The <strong>stable</strong> version is the one to install and the one almost everyone should run: it is finished and tested. The <strong>preview</strong> version (also called “dev”) is where new features show up first, for people who like to try things early — it updates often and, while the odd bug can slip in, it is generally very stable. Both update themselves over the air once installed. Everything below is written for everyone, not just for developers.</p>
+  </div>
+
+  <!-- STABLE -->
+  <div class="vcard stable">
+    <div class="vcard-head">
+      <span class="ver">2.5.27</span>
+      <span class="badge stable">Stable</span>
+      <span class="when">29 November 2026</span>
+    </div>
+    <p class="lead">The current recommended version — <strong>this is the one to install.</strong></p>
+    <ul class="feat">
+      <li><b>USB DACs play at full volume.</b> Some USB DACs used to come out quieter than they should; now the player sets them to full level on its own, so nothing sounds flat.</li>
+      <li><b>Grouped players fixed.</b> When you play the same music on more than one player at once, playback and the VU meters now behave correctly.</li>
+      <li><b>Clearer recovery.</b> If the player you are controlling leaves your music server, the screen now says so plainly and gives you a button to get straight back.</li>
+      <li><b>Add a radio station to favourites.</b> A one-tap action to keep a station you like.</li>
+      <li><b>Manual connection port.</b> You can now set the music-server port by hand for the cases that need it.</li>
+    </ul>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="vcard preview">
+    <div class="vcard-head">
+      <span class="ver">2.5.28&#8209;dev.5</span>
+      <span class="badge preview">Preview</span>
+      <span class="when">28 December 2026</span>
+    </div>
+    <p class="lead">A sneak peek at <strong>everything coming in 2.5.28</strong>, still being polished.</p>
+    <ul class="feat">
+      <li><b>Roon support.</b> Use Osmium as a Roon endpoint. Browse your whole Roon library right on the player's screen — as a wall of covers, a virtual CD changer or full album pages — switch Roon zones from the player menu, and watch the VU meters and the spectrum while Roon plays.</li>
+      <li><b>Spectrum analyser.</b> A live spectrum of the music on the Now&nbsp;Playing screen, with nine looks to choose from, real separate left and right bars, and it even works with DSD.</li>
+      <li><b>Lyrics and karaoke.</b> Lyrics that scroll in time with the song, line by line, plus a full-screen karaoke mode.</li>
+      <li><b>A fireplace for the holidays.</b> A crackling fireplace on the Now&nbsp;Playing screen whose flames move to the music — offered from 24&nbsp;December to 6&nbsp;January.</li>
+      <li><b>Radio that never stops.</b> Start a radio and it keeps going on its own, finding related music — and now it reaches across different artists instead of getting stuck on one.</li>
+      <li><b>Recommended for you.</b> A recommendations area, and you can start a radio straight from an album or a recommendation.</li>
+      <li><b>Choose your clock.</b> Pick the clock on the Now&nbsp;Playing screen — classic or Nixie tubes — and it carries over to the screensaver.</li>
+      <li><b>Read-only disks.</b> Mark an internal or USB disk as read-only so nothing can change what is on it.</li>
+      <li><b>Laptop lid.</b> On a laptop, closing the lid now keeps the player awake and playing.</li>
+      <li><b>More languages.</b> Czech and French added to the on-screen interface and the web settings.</li>
+      <li><b>Handier admin.</b> Restart and Shut-down buttons in the web settings, Radio&nbsp;Paradise offered during first-time setup, and a Contributors page that credits the people who helped.</li>
+      <li><b>Optional anonymous statistics.</b> The player can report how many devices are in use, on which version — off by default, asked once, and it sends nothing unless you say yes. <a href="privacy">How it works &rarr;</a></li>
+      <li><b>Fixes under the hood.</b> DSD now plays on network players (UPnP and Chromecast), USB DACs start at the right volume, the radio stays more varied, and more.</li>
+    </ul>
+    <div class="note">
+      <p><strong>How to get the preview.</strong> Preview builds arrive over the air once you switch the player to the dev channel in its settings. They can contain the occasional bug, but in practice they are very stable — so if you want the latest features first, switching to the preview channel is recommended.</p>
+      <p>You can always see every build on <a href="https://github.com/adri6412/osmium-sound-x86/releases" target="_blank" rel="noopener">GitHub releases</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== ITALIANO ====================== -->
+<div id="lang-it">
+  <h1>Novità</h1>
+  <p class="updated">Ultimo aggiornamento: 28 dicembre 2026</p>
+
+  <div class="summary">
+    <p><strong>Due versioni, scegli tu.</strong> La versione <strong>stabile</strong> è quella da installare, quella che va bene per quasi tutti: è finita e collaudata. La versione <strong>anteprima</strong> (chiamata anche “dev”) è dove le novità arrivano per prime, per chi ama provare le cose in anticipo — si aggiorna spesso e, pur con qualche bug ogni tanto, è in genere molto stabile. Entrambe, una volta installate, si aggiornano da sole via Internet. Tutto quello che segue è scritto per tutti, non solo per gli sviluppatori.</p>
+  </div>
+
+  <!-- STABILE -->
+  <div class="vcard stable">
+    <div class="vcard-head">
+      <span class="ver">2.5.27</span>
+      <span class="badge stable">Stabile</span>
+      <span class="when">29 novembre 2026</span>
+    </div>
+    <p class="lead">La versione consigliata al momento — <strong>è questa da installare.</strong></p>
+    <ul class="feat">
+      <li><b>I DAC USB suonano a volume pieno.</b> Alcuni DAC USB uscivano più piano del dovuto; ora il lettore li porta da solo al livello massimo, così niente suona spento.</li>
+      <li><b>Lettori in gruppo sistemati.</b> Quando suoni la stessa musica su più lettori insieme, la riproduzione e i VU meter ora si comportano correttamente.</li>
+      <li><b>Ripristino più chiaro.</b> Se il lettore che stai comandando esce dal tuo server musicale, lo schermo ora te lo dice con chiarezza e ti dà un pulsante per rientrare subito.</li>
+      <li><b>Aggiungi una radio ai preferiti.</b> Un comando al volo per tenere una stazione che ti piace.</li>
+      <li><b>Porta di collegamento manuale.</b> Ora puoi impostare a mano la porta del server musicale, per i casi che lo richiedono.</li>
+    </ul>
+  </div>
+
+  <!-- ANTEPRIMA -->
+  <div class="vcard preview">
+    <div class="vcard-head">
+      <span class="ver">2.5.28&#8209;dev.5</span>
+      <span class="badge preview">Anteprima</span>
+      <span class="when">28 dicembre 2026</span>
+    </div>
+    <p class="lead">Un assaggio di <strong>tutto quello che arriverà con la 2.5.28</strong>, ancora in rifinitura.</p>
+    <ul class="feat">
+      <li><b>Supporto Roon.</b> Usa Osmium come endpoint Roon. Sfoglia tutta la tua libreria Roon direttamente sullo schermo del lettore — come muro di copertine, come caricatore CD virtuale o con le pagine complete degli album — cambia zona Roon dal menu del lettore e guarda i VU meter e lo spettro mentre suona Roon.</li>
+      <li><b>Analizzatore di spettro.</b> Lo spettro della musica in tempo reale sulla schermata Now&nbsp;Playing, con nove stili tra cui scegliere, barre sinistra e destra davvero separate, e funziona anche in DSD.</li>
+      <li><b>Testi e karaoke.</b> I testi che scorrono a tempo con la canzone, riga per riga, più una modalità karaoke a schermo intero.</li>
+      <li><b>Un caminetto per le feste.</b> Un caminetto scoppiettante sulla schermata Now&nbsp;Playing, con le fiamme che si muovono a ritmo di musica — proposto dal 24&nbsp;dicembre al 6&nbsp;gennaio.</li>
+      <li><b>Radio che non finisce mai.</b> Avvii una radio e va avanti da sola, trovando musica affine — e ora spazia tra artisti diversi invece di restare bloccata su uno solo.</li>
+      <li><b>Consigliati per te.</b> Una sezione con i consigli, e puoi avviare una radio direttamente da un album o da un brano consigliato.</li>
+      <li><b>Scegli l'orologio.</b> Scegli l'orologio sulla schermata Now&nbsp;Playing — classico o a tubi Nixie — e viene usato anche come salvaschermo.</li>
+      <li><b>Dischi in sola lettura.</b> Segna un disco interno o USB come di sola lettura, così niente può cambiare quello che contiene.</li>
+      <li><b>Coperchio del portatile.</b> Su un portatile, chiudere il coperchio ora tiene il lettore acceso e in riproduzione.</li>
+      <li><b>Più lingue.</b> Ceco e francese aggiunti all'interfaccia sullo schermo e alle impostazioni web.</li>
+      <li><b>Amministrazione più comoda.</b> Pulsanti Riavvia e Spegni nelle impostazioni web, Radio&nbsp;Paradise proposta durante la configurazione iniziale e una pagina Contributori che ringrazia chi ha dato una mano.</li>
+      <li><b>Statistiche anonime opzionali.</b> Il lettore può comunicare quanti apparecchi sono in uso e su quale versione — spente di default, chieste una volta sola, e non invia nulla se non dici di sì. <a href="privacy">Come funziona &rarr;</a></li>
+      <li><b>Correzioni sotto il cofano.</b> Il DSD ora suona sui lettori di rete (UPnP e Chromecast), i DAC USB partono al volume giusto, la radio resta più varia e altro ancora.</li>
+    </ul>
+    <div class="note">
+      <p><strong>Come avere l'anteprima.</strong> Le versioni in anteprima arrivano via Internet una volta che imposti il lettore sul canale dev nelle sue impostazioni. Possono contenere qualche bug ogni tanto, ma nella pratica sono molto stabili — quindi, se vuoi avere per primo le ultime novità, passare al canale di anteprima è consigliato.</p>
+      <p>Puoi sempre vedere tutte le versioni su <a href="https://github.com/adri6412/osmium-sound-x86/releases" target="_blank" rel="noopener">GitHub releases</a>.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span id="footerBack"><a href="index.html">&larr; Osmium Sound</a></span>
+  &nbsp;·&nbsp; &copy; 2025–2026 Adriano Frongillo
+  &nbsp;·&nbsp; <a href="mailto:info@osmiumsound.it">info@osmiumsound.it</a>
+</footer>
+
+<script>
+  function applyLang(lang) {
+    document.getElementById('lang-en').style.display = (lang === 'it') ? 'none' : 'block';
+    document.getElementById('lang-it').style.display = (lang === 'it') ? 'block' : 'none';
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    document.getElementById('backLink').innerHTML = (lang === 'it') ? '&larr; Torna al sito' : '&larr; Osmium Sound';
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang); });
+  });
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var browserIt = (navigator.languages || [navigator.language || '']).some(function (l) {
+      return l.toLowerCase().indexOf('it') === 0;
+    });
+    applyLang(saved || (browserIt ? 'it' : 'en'));
+  })();
+</script>
+<script defer src="/o.js"></script>
+</body>
+</html>
